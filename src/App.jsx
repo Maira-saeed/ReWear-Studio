@@ -18,8 +18,13 @@ import OrderConfirmation from "./pages/OrderConfirmation";
 import Profile from "./pages/Profile";
 
 function App() {
+  const basename =
+    window.location.hostname === "maira-saeed.github.io"
+      ? "/ReWear-Studio"
+      : "/";
+
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/explore" element={<Explore />} />
@@ -34,8 +39,6 @@ function App() {
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/profile" element={<Profile />} />
-
-        {/* Buying Flow */}
         <Route path="/checkout/:id" element={<Checkout />} />
         <Route
           path="/order-confirmation/:id"
